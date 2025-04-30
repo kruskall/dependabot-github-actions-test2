@@ -5,6 +5,7 @@ updates:
   - package-ecosystem: "github-actions"
     directories:
       - "/"
+      - "/.github/workflows/*"
     reviewers:
       - "elastic/observablt-ci"
     schedule:
