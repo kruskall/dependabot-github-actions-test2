@@ -1,0 +1,35 @@
+---
+
+name: microbenchmark
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "8.*"
+      - "9.*"
+    paths-ignore:
+      - '**.md'
+      - '**.asciidoc'
+
+# limit the access of the generated GITHUB_TOKEN
+permissions:
+  contents: read
+
+jobs:
+  microbenchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run buildkite pipeline
+        uses: elastic/oblt-actions/buildkite/run@db0844c27572a45966ce669e4d3073c205c8d5e4 # v1.27.0
+        with:
+          token: ${{ secrets.BUILDKITE_TOKEN }}
+          pipeline: apm-agent-microbenchmark
+          env-vars: |
+            script=.ci/scripts/bench.sh
+            repo=apm-server
+            sha=${{ github.sha }}
+            BRANCH_NAME=${{ github.ref_name }}
+            REPO=apm-server
