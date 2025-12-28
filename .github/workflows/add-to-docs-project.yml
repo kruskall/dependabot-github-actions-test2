@@ -22,7 +22,7 @@ jobs:
               "organization_projects": "write",
               "issues": "read"
             }
-      - uses: octokit/graphql-action@51bf543c240dcd14761320e2efc625dc32ec0d32 # v2.x
+      - uses: octokit/graphql-action@227d96b0ad0c38dd52481304c01f0fdba33339f3 # v2.x
         id: add_to_project
         with:
           query: |
